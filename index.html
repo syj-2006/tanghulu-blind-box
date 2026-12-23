@@ -451,7 +451,7 @@ function renderGallery(){
   $('gotNum').textContent=Math.min(got.size,12);
   const cells=ITEMS.map(([key,name])=>{
     const has=got.has(key), star=has?starOf(key):0;
-    return `<div class="cell ${star?'star'+star:''} ${has?'':'locked'}" ${has?`onclick="openCard('${key}')"` :''}><img src="assets/${key}.jpg" alt="">
+    return `<div class="cell ${star?'star'+star:''} ${has?'':'locked'}" ${has?`onclick="openCard('${key}')"` :''}><img src="${IMG_MAP[key+'.jpg']}" alt="">
       ${star?`<div class="stars">${'★'.repeat(star)}</div>`:''}
       ${has?`<div class="nm">${name}</div>`:'<div class="q">？</div>'}</div>`;
   });
@@ -645,7 +645,7 @@ function renderDaily(){
     </div>`+targets.map(([key,name,rarity])=>{
       const done=dailyDone.includes(key);
       return `<div class="dailyCard ${done?'done':''}" title="今日目标：${name}（${rarity}款）${done?'，已集到':'，抽中 +30 糖霜币'}">
-        <img src="assets/${key}.jpg" alt="${name}">
+        <img src="${IMG_MAP[key+'.jpg']}" alt="${name}">
         <div class="dc-tx"><div class="dc-name">${name}</div>
         <div class="dc-sub">${done?'✅ 已集到':rarity+' +30币'}</div></div>
         ${done?'<div class="dc-check">✓</div>':''}</div>`;
@@ -662,7 +662,7 @@ function renderLimited(){
   $('limNum').textContent=n;
   $('limProg2').textContent=n+'/8';
   $('limitedBar').innerHTML=`
-    <img class="lim-thumb" src="assets/${tKey}.jpg" alt="${tName}">
+    <img class="lim-thumb" src="${IMG_MAP[tKey+'.jpg']}" alt="${tName}">
     <div class="lim-tx">
       <div class="lim-t">🎀 今日限定 · ${tName.replace('Muse · ','Muse')}</div>
       <div class="lim-s">仅限今日 · 开盒约 8% 抽到 · 明日轮换</div>
@@ -673,7 +673,7 @@ function renderLimited(){
     const dt=gotIt?limitedGot[key].split('-').slice(1).join('/'):'';
     const tip=gotIt?name+' · '+limitedGot[key]+' 收集':(isToday?'今日限定：'+name:'未收集的限定卡');
     return `<div class="cell lim-cell ${gotIt?'':'locked'} ${isToday?'today':''}" ${gotIt?`onclick="openCard('${key}')"` :''} title="${tip}">
-      <img src="assets/${key}.jpg" alt="">
+      <img src="${IMG_MAP[key+'.jpg']}" alt="">
       ${isToday?'<div class="today-tag">今日</div>':''}
       ${gotIt?`<div class="dt">${dt}</div>`:'<div class="q">？</div>'}</div>`;
   }).join('');
@@ -782,7 +782,7 @@ async function shareCard(){
 function showMsg(text,key){
   $('msgText').textContent=text;
   const im=$('msgImg');
-  if(key){ im.src='assets/'+key+'.jpg'; im.style.display='block'; }
+  if(key){ im.src=IMG_MAP[key+'.jpg']; im.style.display='block'; }
   else im.style.display='none';
   $('msgModal').classList.add('on');
 }
@@ -857,23 +857,23 @@ document.addEventListener('dblclick',e=>e.preventDefault());
 function openCard(key){
   if(busy) return;
   const item=key==='family'?['family','全家福']:(ITEMS.find(i=>i[0]===key)||LIMITED.find(i=>i[0]===key)); if(!item) return;
-  document.getElementById('cardImg').src='assets/'+key+'.jpg';
+  document.getElementById('cardImg').src=IMG_MAP[key+'.jpg'];
   const isLim=key.startsWith('muse');
   document.getElementById('cardName').textContent=item[1]+(isLim
     ? ' · '+(limitedGot[key]||'')+' 收集 · 已收集'+(limitedCounts[key]||1)+'张'
     : (key!=='family'&&starOf(key)?' '+'★'.repeat(starOf(key)):'')+(key!=='family'&&counts[key]?` · 已收集${counts[key]}张`:''));
   const dl=document.getElementById('cardDl');
-  dl.href='assets/'+key+'.jpg'; dl.download=item[1]+'.jpg';
+  dl.href=IMG_MAP[key+'.jpg']; dl.download=item[1]+'.jpg';
   dl.onclick=async function(e){
     e.preventDefault();
     try{
-      const r=await fetch('assets/'+key+'.jpg');
+      const r=await fetch(IMG_MAP[key+'.jpg']);
       const b=await r.blob();
       const a=document.createElement('a');
       a.href=URL.createObjectURL(b); a.download=item[1]+'.jpg';
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(()=>URL.revokeObjectURL(a.href),4000);
-    }catch(err){ window.open('assets/'+key+'.jpg','_blank'); }
+    }catch(err){ window.open(IMG_MAP[key+'.jpg'],'_blank'); }
   };
   document.getElementById('cardModal').classList.add('on');
 }
