@@ -221,7 +221,7 @@ $('drawBtn').onclick=async ()=>{
   img.classList.add('hidden');
   const stage=$('stage');
   stage.classList.remove('shake'); void stage.offsetWidth; stage.classList.add('shake');
-  tone(300,520,.5,'triangle',.1); buzz([25,40,25]);
+  tone(300,520,.5,'triangle',.1); buzz([25,40,25]); if(!musicOn) toggleMusic();
   // 轮播闪烁
   const spin=setInterval(()=>{
     img.src=IMG_MAP[ITEMS[Math.floor(Math.random()*ITEMS.length)][0]+".jpg"];
@@ -307,10 +307,11 @@ const MELODY=[523.25,587.33,659.25,783.99,659.25,587.33,523.25,440,
 function playNote(){
   if(!musicOn) return;
   const f=MELODY[noteIdx%MELODY.length]; noteIdx++;
-  if(f) tone(f,f,.42,'sine',.045);
+  if(f) tone(f,f,.42,'sine',.09);
   musicTimer=setTimeout(playNote,340);
 }
 function toggleMusic(){
+  if(audioCtx && audioCtx.state==='suspended') audioCtx.resume();
   musicOn=!musicOn;
   document.getElementById('musicBtn').textContent=musicOn?'🎵':'🔇';
   if(musicOn){ playNote(); } else { clearTimeout(musicTimer); }
