@@ -893,7 +893,7 @@ $('multiBtn').onclick=async ()=>{
   $('multiBtn').textContent='连开5串 ✨';
   $('multiRow').innerHTML=results.map((r,i)=>`
     <div class="multiCell ${r.isLimited||['传说','隐藏','史诗'].includes(r.rarity)?'top':''}" style="animation-delay:${i*0.13}s">
-      <img src="assets/${r.key}.jpg" alt="${r.name}">
+      <img src="${IMG_MAP[r.key+'.jpg']}" alt="${r.name}">
       ${r.isNew?'<div class="mc-new">NEW</div>':''}
       <div class="mc-nm">${r.name.replace('Muse · ','')}</div>
       <div class="mc-rar">${r.isLimited?'🎀 小限定':r.rarity+'款'}${r.isNew?' · 新解锁':''}</div>
@@ -1214,7 +1214,7 @@ async function fortuneCard(){
     x.fillStyle=g; x.fillRect(0,0,900,1200);
     const img=new Image();
     await new Promise((res,rej)=>{ img.onload=res; img.onerror=rej; setTimeout(rej,6000);
-      img.src='assets/'+curFortune.luckyKey+'.jpg'; });
+      img.src=IMG_MAP[curFortune.luckyKey+'.jpg']; });
     x.save();
     x.beginPath();
     if(x.roundRect) x.roundRect(114,40,672,840,40); else x.rect(114,40,672,840);
