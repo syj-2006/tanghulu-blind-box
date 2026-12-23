@@ -108,10 +108,15 @@
     box-shadow:0 12px 28px rgba(242,84,125,.55); transition:transform .12s ease; }
   .big-btn:active { transform:scale(.97); }
   .hint2 { margin-top:11px; text-align:center; font-size:12.5px; color:rgba(255,255,255,.8); font-weight:600; }
+  #musicBtn { position:absolute; top:calc(12px + env(safe-area-inset-top)); right:14px; z-index:15;
+    width:42px; height:42px; border-radius:50%; border:2px solid rgba(255,194,212,.95);
+    background:rgba(255,250,252,.92); font-size:19px; cursor:pointer;
+    box-shadow:0 6px 18px rgba(180,60,110,.3), inset 0 2px 0 #fff; }
 </style>
 </head>
 <body>
 <div id="app">
+  <button id="musicBtn" onclick="toggleMusic()">🔇</button>
   <div id="hud">
     <div id="title"><span class="dot d1"></span>糖葫芦盲盒<span class="dot d2"></span></div>
     <div id="progress">图鉴 <span id="gotNum">0</span>/12</div>
@@ -288,6 +293,25 @@ function openCard(key){
   document.getElementById('cardModal').classList.add('on');
 }
 function closeCard(){ document.getElementById('cardModal').classList.remove('on'); }
+</script>
+<script>
+// 背景音乐：八音盒风格循环旋律（WebAudio 合成，无外部文件）
+let musicOn=false, musicTimer=null, noteIdx=0;
+const MELODY=[523.25,587.33,659.25,783.99,659.25,587.33,523.25,440,
+              523.25,587.33,659.25,880,783.99,659.25,587.33,0,
+              523.25,587.33,659.25,783.99,1046.5,783.99,659.25,587.33,
+              659.25,587.33,523.25,587.33,523.25,0,0,0];
+function playNote(){
+  if(!musicOn) return;
+  const f=MELODY[noteIdx%MELODY.length]; noteIdx++;
+  if(f) tone(f,f,.42,'sine',.045);
+  musicTimer=setTimeout(playNote,340);
+}
+function toggleMusic(){
+  musicOn=!musicOn;
+  document.getElementById('musicBtn').textContent=musicOn?'🎵':'🔇';
+  if(musicOn){ playNote(); } else { clearTimeout(musicTimer); }
+}
 </script>
 </body>
 </html>
