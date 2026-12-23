@@ -11,3 +11,9 @@
 - 12 款糖葫芦盲盒收集 + 全家福终极款
 - 背景音乐、震动、分享卡、图鉴下载
 - GitHub Pages 上线
+
+## 2026-12-23（晚）
+- 四语界面（中/英/日/韩）+ 全界面可爱字体统一
+- OG 分享图、GoatCounter 访问统计接入
+- itch.io 上架：https://syj-2006.itch.io/tanghulu-blind-box
+- 标题行去倾斜对齐

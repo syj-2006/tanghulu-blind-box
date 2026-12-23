@@ -1,4 +1,15 @@
+<div align="center">
+
 # 🍡 糖葫芦盲盒屋 · Tanghulu Blind Box
+
+![Play](https://img.shields.io/badge/▶_Play_Now-GitHub_Pages-ff6b9d?style=for-the-badge)
+![itch.io](https://img.shields.io/badge/itch.io-Tanghulu_Blind_Box-fa5c5c?style=for-the-badge)
+![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
+![Languages](https://img.shields.io/badge/🌐_中文·EN·日本語·한국어-blue?style=for-the-badge)
+
+<img src="og.svg" width="720" alt="Tanghulu Blind Box">
+
+</div>
 
 **中文** · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
@@ -6,7 +17,7 @@
 
 ## 🎮 在线试玩
 
-**👉 https://syj-2006.github.io/tanghulu-blind-box/**
+**👉 [GitHub Pages 试玩](https://syj-2006.github.io/tanghulu-blind-box/) · [itch.io 试玩](https://syj-2006.itch.io/tanghulu-blind-box)**
 
 手机/电脑浏览器打开即玩，无需安装，进度保存在本地。
 
@@ -31,15 +42,21 @@
 ## 📦 结构
 
 ```
-index.html   # 游戏本体（单文件版，GitHub Pages 直接部署）
-README.md    # 本说明
-CHANGELOG.md # 更新日志
-LICENSE      # MIT
+index.html      # 游戏本体（单文件版，GitHub Pages 直接部署）
+README*.md      # 四语说明
+CHANGELOG.md    # 更新日志
+CONTRIBUTING.md # 贡献指南
+og.svg          # 分享预览图
+LICENSE         # MIT
 ```
 
 ## 📝 更新日志
 
 见 [CHANGELOG.md](CHANGELOG.md)
+
+## 🤝 参与
+
+报 bug / 提建议 / 改代码见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
 ## 📄 License
 
