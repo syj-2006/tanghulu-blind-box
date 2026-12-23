@@ -320,8 +320,9 @@
   #msgText,#coinNum,#resDesc,.share,.hint2 {
     font-family:var(--cute);
     font-weight:400; }
-  #title { letter-spacing:.1em; transform:rotate(-1.2deg);
+  #title { letter-spacing:.1em; display:flex; align-items:center;
     text-shadow:0 2px 0 #fff, 0 4px 0 rgba(255,194,212,.85), 0 9px 22px rgba(194,67,122,.35); }
+  #title .dot, #titlePill { flex:none; }
   .dot { animation:dotBob 1.8s ease-in-out infinite; }
   .d2 { animation-delay:.45s; }
   @keyframes dotBob { 50%{transform:translateY(-3px) scale(1.12)} }
