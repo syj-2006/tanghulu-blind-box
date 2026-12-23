@@ -322,14 +322,116 @@
   .cell { border-radius:16px; }
   #msgCard { border-radius:28px; }
   #rName { letter-spacing:.04em; }
+  /* 保底进度条 + 连抽 */
+  #pityBar { position:relative; z-index:8; flex:none; width:min(92%,400px);
+    display:flex; align-items:center; gap:8px; padding:6px 12px; border-radius:999px;
+    background:rgba(255,250,252,.88); border:2px solid rgba(255,194,212,.9);
+    box-shadow:0 6px 16px rgba(180,60,110,.2), inset 0 2px 0 #fff; }
+  #pityTx { font-size:11.5px; font-weight:900; color:#a04a68; white-space:nowrap; }
+  #pityTrack { flex:1; height:9px; border-radius:999px; overflow:hidden;
+    background:#ffe3ee; box-shadow:inset 0 2px 4px rgba(180,60,110,.25); }
+  #pityFill { height:100%; width:0%; border-radius:999px;
+    background:linear-gradient(90deg,#ff8fab,#f2b84b);
+    transition:width .5s cubic-bezier(.2,1.2,.4,1); }
+  #pityBar.full { border-color:#f2b84b; animation:pityPulse 1s ease-in-out infinite; }
+  #pityBar.full #pityTx { color:#b07d10; }
+  @keyframes pityPulse { 50%{box-shadow:0 6px 22px rgba(240,180,60,.75), inset 0 2px 0 #fff} }
+  #drawRow { position:relative; z-index:8; flex:none; display:flex; gap:10px; align-items:center; }
+  #drawBtn { padding:15px 34px; }
+  #multiBtn { position:relative; flex:none; appearance:none; cursor:pointer; border-radius:999px;
+    padding:14px 20px; border:2.5px solid #f2b84b; font-family:inherit; font-size:16px;
+    font-weight:900; letter-spacing:.04em; color:#8a5a00; white-space:nowrap;
+    background:linear-gradient(180deg,#fff3d6,#ffd97a);
+    box-shadow:0 12px 28px rgba(220,170,60,.5), inset 0 2px 0 #fff, inset 0 -6px 14px rgba(180,120,20,.3);
+    transition:transform .12s ease; }
+  #multiBtn:active { transform:scale(.94); }
+  #multiBtn:disabled { opacity:.55; }
+  /* 揭晓分级：史诗金光 / 传说·隐藏·限定全屏金光 */
+  #stage.glow-epic { box-shadow:0 0 0 4px rgba(242,184,75,.85), 0 0 55px 14px rgba(242,184,75,.75), 0 28px 60px rgba(150,60,100,.4); }
+  #stage.glow-top { box-shadow:0 0 0 5px rgba(255,217,122,.95), 0 0 80px 26px rgba(255,200,60,.9), 0 28px 60px rgba(150,60,100,.4); }
+  #stageImg.zoom-slow { animation:zoomSlow 1.4s ease-out; }
+  #stageImg.zoom-top { animation:zoomSlow 2s ease-out; }
+  @keyframes zoomSlow { 0%{transform:scale(1.18)} 100%{transform:scale(1)} }
+  #goldFlash { position:absolute; inset:0; z-index:15; pointer-events:none; opacity:0;
+    background:radial-gradient(circle at 50% 38%, rgba(255,240,190,.95), rgba(255,205,80,.65) 45%, rgba(255,170,40,.25) 75%, transparent); }
+  #goldFlash.on { animation:goldFlash 1.6s ease-out; }
+  @keyframes goldFlash { 0%{opacity:0} 18%{opacity:1} 55%{opacity:.75} 100%{opacity:0} }
+  /* 连抽结果弹窗 */
+  #multiModal { position:absolute; inset:0; z-index:32; display:none; flex-direction:column;
+    align-items:center; justify-content:center; gap:14px; padding:24px 16px;
+    background:rgba(80,32,62,.72); backdrop-filter:blur(8px); }
+  #multiModal.on { display:flex; }
+  #multiTitle { font-size:24px; font-weight:900; color:#fff; text-shadow:0 3px 16px rgba(0,0,0,.5);
+    font-family:"ZCOOL KuaiLe","Yuanti SC","PingFang SC",sans-serif; }
+  #multiRow { display:flex; gap:7px; width:100%; max-width:470px; }
+  .multiCell { position:relative; flex:1; min-width:0; border-radius:14px; overflow:hidden;
+    border:2.5px solid #fff; background:#fff; box-shadow:0 10px 24px rgba(0,0,0,.35);
+    animation:multiPop .45s cubic-bezier(.2,1.5,.4,1) both; }
+  .multiCell img { width:100%; aspect-ratio:4/5; object-fit:cover; display:block; }
+  .multiCell.top { border-color:#f2b84b; box-shadow:0 0 22px rgba(255,205,80,.9); }
+  .multiCell .mc-nm { padding:4px 1px 1px; text-align:center; font-size:9px; font-weight:900;
+    letter-spacing:-.04em; color:#8a3a58; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .multiCell .mc-rar { padding:0 1px 5px; text-align:center; font-size:8px; font-weight:800;
+    letter-spacing:-.05em; color:#d98aa9; white-space:nowrap; overflow:hidden; }
+  .multiCell .mc-new { position:absolute; top:4px; left:4px; padding:1px 6px; border-radius:999px;
+    background:linear-gradient(180deg,#ff8fab,#f2547d); color:#fff; font-size:9px; font-weight:900;
+    box-shadow:0 3px 8px rgba(200,50,100,.6); }
+  @keyframes multiPop { 0%{transform:translateY(26px) scale(.7);opacity:0} 100%{transform:none;opacity:1} }
+  @media (max-width:560px){
+    #drawBtn { padding:13px 24px; font-size:19px; }
+    #multiBtn { padding:12px 16px; font-size:15px; }
+    #pityTx { font-size:11px; }
+  }
   @media (prefers-reduced-motion:reduce){
     .dot,#drawBtn,#stageQ .q { animation:none; } }
+  /* 称号徽章 + 图鉴进度环 + 成就墙 */
+  #titlePill { display:inline-block; margin-left:7px; padding:3px 10px; border-radius:999px;
+    vertical-align:4px; font-size:12.5px; letter-spacing:.02em; color:#8a5a00;
+    background:linear-gradient(180deg,#fff3d6,#ffd97a); border:2px solid #fff;
+    box-shadow:0 4px 12px rgba(220,170,60,.5), inset 0 1px 0 #fff; text-shadow:none; }
+  #galRing { position:relative; display:inline-block; width:34px; height:34px;
+    margin-left:7px; vertical-align:-11px; }
+  #galRing svg { display:block; }
+  #galRing .ring-bg { fill:none; stroke:#ffe3ee; stroke-width:5; }
+  #galRing .ring-fg { fill:none; stroke:#f2547d; stroke-width:5; stroke-linecap:round;
+    stroke-dasharray:87.96; stroke-dashoffset:87.96;
+    transform:rotate(-90deg); transform-origin:center;
+    transition:stroke-dashoffset .6s cubic-bezier(.2,1.2,.4,1); }
+  #ringTx { position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    font-size:9.5px; font-weight:900; color:#c2437a; letter-spacing:0; }
+  #achHead { display:flex; align-items:baseline; gap:7px; margin:12px 1px 6px;
+    font-size:13px; font-weight:900; color:#a04a68;
+    font-family:"ZCOOL KuaiLe","Yuanti SC","PingFang SC",sans-serif; }
+  #achHead .ach-note { margin-left:auto; font-size:10.5px; font-weight:800; color:#d98aa9; }
+  #achGrid { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; }
+  .ach { padding:8px 4px 7px; border-radius:14px; text-align:center;
+    background:rgba(255,250,252,.85); border:2px dashed #ffb3c9; }
+  .ach .ai { font-size:21px; line-height:1.25; filter:grayscale(1); opacity:.45; }
+  .ach .an { font-size:11px; font-weight:900; color:#c9a0b2; margin-top:1px; }
+  .ach .ad { font-size:9px; font-weight:800; color:#dcb3c4; margin-top:1px; }
+  .ach.on { border:2px solid #f2b84b;
+    background:linear-gradient(160deg,#fff8e1,#ffeec2);
+    box-shadow:0 5px 14px rgba(240,180,60,.45); }
+  .ach.on .ai { filter:none; opacity:1; }
+  .ach.on .an { color:#8a5a00; }
+  .ach.on .ad { color:#b07d10; }
+  #msgBtns { display:flex; gap:10px; justify-content:center; margin-top:16px; flex-wrap:wrap; }
+  #msgBtn { margin-top:0; padding:11px 30px; }
+  #msgBtn2 { border:none; cursor:pointer; font-family:"ZCOOL KuaiLe","Yuanti SC","PingFang SC",sans-serif;
+    font-weight:400; font-size:15px; padding:11px 20px; border-radius:999px; color:#8a5a00;
+    background:linear-gradient(180deg,#fff3d6,#ffd97a);
+    box-shadow:0 10px 26px rgba(220,170,60,.5), inset 0 2px 0 #fff; }
+  @media (max-width:400px){
+    #titlePill { font-size:11px; padding:2px 7px; margin-left:4px; }
+    #galRing { width:30px; height:30px; vertical-align:-9px; margin-left:4px; }
+    #galRing svg { width:30px; height:30px; }
+  }
 </style>
 </head>
 <body>
 <div id="app">
   <div id="hud">
-    <div id="title"><span class="dot d1"></span>糖葫芦盲盒屋<span class="dot d2"></span></div>
+    <div id="title"><span class="dot d1"></span>糖葫芦盲盒屋<span class="dot d2"></span><span id="titlePill">🍡 糖葫芦学徒</span></div>
     <div id="hudRight">
       <button id="musicBtn" onclick="toggleMusic()" aria-label="小音乐开关">🔇</button>
     </div>
@@ -339,10 +441,15 @@
     <div id="stageQ"><div class="q">？</div><div class="t">今天会抽到哪串呀</div></div>
     <div id="revealName"><div id="rName"></div><div id="rRarity"></div></div>
   </div></div>
-  <button id="drawBtn">开一串甜甜的 🎁</button>
+  <div id="pityBar"><span id="pityTx">🍀 再抽 15 次必出史诗小可爱</span><div id="pityTrack"><div id="pityFill"></div></div></div>
+  <div id="drawRow">
+    <button id="drawBtn">开一串甜甜的 🎁</button>
+    <button id="multiBtn">连开5串 ✨</button>
+  </div>
+  <div id="goldFlash"></div>
   <div id="gallery">
     <div id="galleryHead">
-      <div id="galleryTitle">🍡 我的糖葫芦图鉴<span class="gal-pill"><span id="gotNum">0</span>/12</span><span class="gal-pill lim">小限定 <span id="limNum">0</span>/8</span></div>
+      <div id="galleryTitle">🍡 我的糖葫芦图鉴<span id="galRing" title="图鉴收集进度"><svg width="34" height="34" viewBox="0 0 34 34"><circle class="ring-bg" cx="17" cy="17" r="14"/><circle id="ringFg" class="ring-fg" cx="17" cy="17" r="14"/></svg><span id="ringTx">0/12</span></span><span class="gal-pill lim">小限定 <span id="limNum">0</span>/8</span></div>
       <button id="galToggle" onclick="toggleGallery()" aria-expanded="false" aria-controls="galleryMore"><span id="galToggleTx">展开看看 ⌄</span><span id="galDot" title="今天还没打卡哦"></span></button>
     </div>
     <div id="dailyBar"></div>
@@ -355,14 +462,21 @@
       <div id="grid"></div>
       <div id="limitedHead">🎀 小限定图鉴 <span id="limProg2">0/8</span><span class="lim-note">每天换一款 · 错过就等下一轮哦</span></div>
       <div id="limitedGrid"></div>
+      <div id="achHead">🏅 成就墙 <span id="achProg">0/9</span><span class="ach-note">点亮它们，称号也会升级哦</span></div>
+      <div id="achGrid"></div>
     </div></div>
+  </div>
+  <div id="multiModal" onclick="if(event.target===this)closeMulti()">
+    <div id="multiTitle">✨ 连开 5 串甜甜的 ✨</div>
+    <div id="multiRow"></div>
+    <button class="cardBtn" onclick="closeMulti()">收下啦 💗</button>
   </div>
   <div id="result"></div>
   <div id="msgModal" onclick="if(event.target===this)closeMsg()">
     <div id="msgCard">
       <div id="msgImgWrap"><img id="msgImg" alt=""><div id="msgQ">？</div></div>
       <div id="msgText"></div>
-      <button id="msgBtn" onclick="closeMsg()">知道啦</button>
+      <div id="msgBtns"><button id="msgBtn" onclick="closeMsg()">知道啦</button><button id="msgBtn2" style="display:none">做张运势卡</button></div>
     </div>
   </div>
   <div id="shareModal" onclick="if(event.target===this)closeShare()">
@@ -402,6 +516,7 @@ function todayLimited(){
 }
 { const i=new Image(); i.src=IMG_MAP[todayLimited()[0]+".jpg"]; }
 let got=new Set(), draws=0, busy=false, sinceRare=0, coins=0, lastDaily='', counts={}, signDays=[], lastSign='', dailyDate='', dailyDone=[], lastKey='', musicPref='', pityPending=false, limitedGot={}, limitedCounts={};
+let achGot={}, titleLv=-1, guideStep=0, limitedPrizeGiven=false, maxStreak=0, dailyAllEver=false, curFortune=null;
 function loadJSON(k,fb){ try{ const v=JSON.parse(localStorage.getItem(k)||'null'); return v==null?fb:v; }catch(e){ return fb; } }
 function loadNum(k){ try{ const n=parseInt(localStorage.getItem(k)||'0',10); return Number.isFinite(n)&&n>0?n:0; }catch(e){ return 0; } }
 function loadStr(k){ try{ return localStorage.getItem(k)||''; }catch(e){ return ''; } }
@@ -444,6 +559,15 @@ function loadStr(k){ try{ return localStorage.getItem(k)||''; }catch(e){ return 
       }
     for(const k of Object.keys(limitedGot)) if(!limitedCounts[k]) limitedCounts[k]=1;
   }
+  const rawAch=loadJSON('tanghuluBoxAch',null);
+  if(rawAch&&typeof rawAch==='object'&&!Array.isArray(rawAch))
+    for(const k of Object.keys(rawAch)) if(typeof rawAch[k]==='string'&&rawAch[k]) achGot[k]=rawAch[k];
+  { const n=parseInt(loadStr('tanghuluBoxTitleLv'),10);
+    titleLv=Number.isFinite(n)?Math.max(0,Math.min(3,n)):-1; }
+  guideStep=Math.min(loadNum('tanghuluBoxGuide'),2);
+  limitedPrizeGiven=loadStr('tanghuluBoxLimPrize')==='1';
+  maxStreak=loadNum('tanghuluBoxMaxStreak');
+  dailyAllEver=loadStr('tanghuluBoxDailyAllEver')==='1';
   lastKey=loadStr('tanghuluBoxLastKey');
   if(!got.has(lastKey)&&!limitedGot[lastKey]) lastKey=[...got].pop()||'';
   musicPref=loadStr('tanghuluBoxMusic');
@@ -464,6 +588,12 @@ function save(){
     localStorage.setItem('tanghuluBoxMusic',musicPref);
     localStorage.setItem('tanghuluBoxPity',pityPending?'1':'0');
     localStorage.setItem('tanghuluBoxLimited',JSON.stringify({got:limitedGot,counts:limitedCounts}));
+    localStorage.setItem('tanghuluBoxAch',JSON.stringify(achGot));
+    localStorage.setItem('tanghuluBoxTitleLv',String(titleLv));
+    localStorage.setItem('tanghuluBoxGuide',String(guideStep));
+    localStorage.setItem('tanghuluBoxLimPrize',limitedPrizeGiven?'1':'0');
+    localStorage.setItem('tanghuluBoxMaxStreak',String(maxStreak));
+    localStorage.setItem('tanghuluBoxDailyAllEver',dailyAllEver?'1':'0');
   }catch(e){}
 }
 let audioCtx=null;
@@ -484,8 +614,76 @@ function starOf(key){
   const c=counts[key]||0;
   return c>=10?3:c>=5?2:c>=2?1:0;
 }
+// 称号：按开盒数/图鉴进度晋升，标题旁徽章 + 分享卡展示
+const TITLES=[['糖葫芦学徒','🍡'],['小摊主','🏮'],['收藏家','🎀'],['糖王','👑']];
+function titleLvCalc(){
+  if(got.size>=12) return 3;
+  if(got.size>=8||draws>=60) return 2;
+  if(got.size>=4||draws>=20) return 1;
+  return 0;
+}
+function renderTitle(){
+  const lv=titleLvCalc(), el=$('titlePill');
+  if(el) el.textContent=TITLES[lv][1]+' '+TITLES[lv][0];
+  return lv;
+}
+// 返回晋升到的等级（0 表示没晋升）；存档等级只升不降地跟随实际进度
+function checkTitleUp(){
+  const lv=titleLvCalc();
+  if(lv>titleLv){ titleLv=lv; save(); return lv; }
+  if(lv<titleLv){ titleLv=lv; save(); }
+  return 0;
+}
+// 成就墙：条件达成即点亮并存档（日期），折叠区展示
+const ACH=[
+  ['first','🌱','初来乍到','开第一串',()=>draws>=1],
+  ['common','🍡','普通款集齐','4款普通全收集',()=>ITEMS.filter(i=>i[2]==='普通').every(i=>got.has(i[0]))],
+  ['epic','🦌','史诗到手','抽到史诗款',()=>ITEMS.some(i=>i[2]==='史诗'&&got.has(i[0]))],
+  ['star3','⭐','三星达人','任一款升到3星',()=>ITEMS.some(i=>starOf(i[0])>=3)],
+  ['hidden','👑','金色传说','抽到金色隐藏款',()=>got.has('golden')],
+  ['all12','🏆','全图鉴','12款全部集齐',()=>got.size>=12],
+  ['sign7','📅','坚持打卡','连签7天',()=>maxStreak>=7],
+  ['daily','🎯','任务达人','今日小任务全清',()=>dailyAllEver],
+  ['limall','🎀','限定收藏家','8张小限定集齐',()=>Object.keys(limitedGot).length>=8]
+];
+function renderAch(){
+  const grid=$('achGrid'); if(!grid) return;
+  const n=ACH.filter(a=>achGot[a[0]]).length;
+  $('achProg').textContent=n+'/'+ACH.length;
+  grid.innerHTML=ACH.map(([id,icon,name,desc])=>{
+    const on=!!achGot[id];
+    return `<div class="ach ${on?'on':''}" title="${name}：${desc}${on?' · '+achGot[id]+' 点亮':''}">
+      <div class="ai">${icon}</div><div class="an">${name}</div>
+      <div class="ad">${on?'✅ 已点亮':desc}</div></div>`;
+  }).join('');
+}
+// 评估成就，返回本次新点亮列表；silent 时只补记存档不庆祝（老玩家首次加载）
+function checkAchievements(silent){
+  const newly=[];
+  for(const a of ACH){
+    if(!achGot[a[0]]&&a[4]()){ achGot[a[0]]=todayKey(); newly.push(a); }
+  }
+  if(newly.length){ save(); renderAch(); }
+  return silent?[]:newly;
+}
+function achMsg(newly){
+  return '🏅 成就点亮啦！\n'+newly.map(a=>a[1]+'「'+a[2]+'」').join(' ')
+    +'\n去图鉴展开区的成就墙看看吧';
+}
+// 揭晓音效分级：普通单音、稀有双音、史诗琶音、传说/隐藏/限定号角琶音
+function revealSound(tier,rarity){
+  const seq=tier===2?[523.25,659.25,783.99,1046.5,1318.5]
+    :tier===1?[659.25,880,1174.66]
+    :rarity==='稀有'?[880,1174.66]:[880];
+  const gap=tier===2?95:130;
+  seq.forEach((f,i)=>setTimeout(()=>tone(f,f*1.01,.34,'triangle',.14),i*gap));
+  if(tier===2) setTimeout(()=>tone(1567.98,2093,.55,'sine',.1),seq.length*gap+60);
+}
 function renderGallery(){
-  $('gotNum').textContent=Math.min(got.size,12);
+  const gn=Math.min(got.size,12);
+  $('ringTx').textContent=gn+'/12';
+  $('ringFg').style.strokeDashoffset=(87.96*(1-gn/12)).toFixed(1);
+  renderTitle(); renderAch();
   const cells=ITEMS.map(([key,name])=>{
     const has=got.has(key), star=has?starOf(key):0;
     return `<div class="cell ${star?'star'+star:''} ${has?'':'locked'}" ${has?`onclick="openCard('${key}')"` :''}><img src="${IMG_MAP[key+'.jpg']}" alt="">
@@ -548,29 +746,53 @@ function pick(){
 }
 // 庆祝弹窗等开盒动画结束再弹，不在下一抽中途打断
 function deferCelebration(fn,delay){
-  setTimeout(()=>{ if(busy) deferCelebration(fn,300); else fn(); },delay);
+  setTimeout(()=>{ if(busy||$('multiModal').classList.contains('on')||$('msgModal').classList.contains('on')||$('result').classList.contains('on')||$('shareModal').classList.contains('on')||$('cardModal').classList.contains('on')) deferCelebration(fn,400); else fn(); },delay);
 }
 
-$('drawBtn').onclick=async ()=>{
-  if(busy) return;
-  busy=true;
-  $('drawBtn').disabled=true;
+// 保底进度条：sinceRare 距 15 的进度；签到保底待触发时满格
+function renderPity(){
+  const bar=$('pityBar'); if(!bar) return;
+  // 史诗以上已集齐时保底无从触发，别再满格喊「下一抽必出」
+  const epicLeft=ITEMS.some(([k,,r])=>!got.has(k)&&['史诗','传说','隐藏'].includes(r));
+  if(!epicLeft){
+    $('pityTx').textContent='👑 史诗款都集齐啦';
+    $('pityFill').style.width='100%';
+    bar.classList.remove('full');
+    return;
+  }
+  const full=pityPending||sinceRare>=15;
+  const remain=Math.max(1,15-sinceRare);
+  $('pityTx').textContent=full?'🍀 下一抽必出史诗小可爱！':'🍀 再抽 '+remain+' 次必出史诗小可爱';
+  $('pityFill').style.width=(full?100:Math.min(sinceRare,15)/15*100)+'%';
+  bar.classList.toggle('full',full);
+}
+// 单次抽取全流程（单抽/连抽共用）：抽取逻辑含每日首抽/保底/限定/任务/升星/币，
+// 揭晓按稀有度分级：普通·稀有快速，史诗慢动作+金光，传说·隐藏·限定全屏金光+长动画
+async function performDraw(){
   $('revealName').classList.remove('on');
   $('stageQ').style.opacity=1;
-  const img=$('stageImg');
+  const img=$('stageImg'), stage=$('stage');
   img.classList.add('hidden');
-  const stage=$('stage');
-  stage.classList.remove('shake'); void stage.offsetWidth; stage.classList.add('shake');
-  tone(300,520,.5,'triangle',.1); buzz([25,40,25]); if(!musicOn && !musicAutoStarted){ musicAutoStarted=true; toggleMusic(); }
-  // 轮播闪烁
+  img.classList.remove('zoom-slow','zoom-top');
+  stage.classList.remove('shake','glow-epic','glow-top'); void stage.offsetWidth; stage.classList.add('shake');
+  tone(300,520,.5,'triangle',.1); buzz([25,40,25]);
+  if(!musicOn && !musicAutoStarted){ musicAutoStarted=true; toggleMusic(); }
+  const [key,name,rarity]=pick();
+  const isLimited=key.startsWith('muse');
+  const tier=isLimited||['传说','隐藏'].includes(rarity)?2:(rarity==='史诗'?1:0);
+  const spinMs=tier===2?1700:tier===1?1200:560;
   const spinKeys=ITEMS.map(it=>it[0]).concat(todayLimited()[0]);
   const spin=setInterval(()=>{
     img.src=IMG_MAP[spinKeys[Math.floor(Math.random()*spinKeys.length)]+".jpg"];
-  },90);
-  await new Promise(r=>setTimeout(r,780));
+  },tier?110:80);
+  if(tier===1) setTimeout(()=>stage.classList.add('glow-epic'),spinMs*.55);
+  if(tier===2) setTimeout(()=>{
+    stage.classList.add('glow-top');
+    const gf=$('goldFlash'); gf.classList.remove('on'); void gf.offsetWidth; gf.classList.add('on');
+    tone(660,990,.6,'triangle',.12);
+  },spinMs*.5);
+  await new Promise(r=>setTimeout(r,spinMs));
   clearInterval(spin);
-  const [key,name,rarity]=pick();
-  const isLimited=key.startsWith('muse');
   draws++; sinceRare = ['史诗','传说','隐藏'].includes(rarity)?0:sinceRare+1;
   const isNew=isLimited?!limitedGot[key]:!got.has(key);
   const prevStar=isLimited?0:starOf(key);
@@ -585,9 +807,19 @@ $('drawBtn').onclick=async ()=>{
   }
   const daily=isLimited?{hit:false,all:false}:checkDaily(key);
   if(!isLimited) got.add(key);
-  lastKey=key; save(); renderCoins(); renderDaily(); renderLimited();
+  lastKey=key; save(); renderCoins(); renderDaily(); renderLimited(); renderPity();
+  const newAch=checkAchievements();
+  const titleUp=checkTitleUp();
+  let guideAfter=false;
+  if(draws===1&&guideStep<2){ guideStep=2; guideAfter=true; save(); }
+  let limitedPrize=false;
+  if(isLimited&&isNew&&Object.keys(limitedGot).length>=8&&!limitedPrizeGiven){
+    limitedPrizeGiven=true; coins+=500; limitedPrize=true; save(); renderCoins();
+  }
   img.src=IMG_MAP[key+".jpg"];
   img.classList.remove('hidden');
+  if(tier===1) img.classList.add('zoom-slow');
+  if(tier===2) img.classList.add('zoom-top');
   $('stageQ').style.opacity=0;
   $('rName').textContent=name;
   const parts=[isLimited?'🎀 今日小限定':rarity+'款',
@@ -598,21 +830,82 @@ $('drawBtn').onclick=async ()=>{
   $('rRarity').textContent=parts.join(' · ');
   $('revealName').classList.add('on');
   renderGallery();
-  const big=isLimited||['传说','隐藏'].includes(rarity);
-  particles(big||daily.all?46:daily.hit?36:26,big||daily.all);
-  tone(880,1320,.28,'triangle',.15);
-  setTimeout(()=>tone(1174,1568,.32,'triangle',.13),150);
-  if(big) setTimeout(()=>tone(1568,2093,.4,'triangle',.14),320);
-  buzz(big?[45,55,45,55,45]:[35,45,35]);
+  const big=tier===2;
+  particles(big||daily.all?60:tier===1?42:daily.hit?36:24,big||daily.all||tier===1);
+  revealSound(tier,rarity);
+  if(big) setTimeout(()=>particles(36,true),520);
+  buzz(big?[60,60,60,60,80]:tier===1?[50,55,50]:[35,45,35]);
   $('drawBtn').textContent = got.size>=12 ? '再来一串甜甜的 🎁' : '再开一串呀 🎁';
-  busy=false;
-  $('drawBtn').disabled=false;
-  const completed=!isLimited && got.size===12 && isNew;
-  if(completed) deferCelebration(()=>showResult(key,name,false),1100);
-  if(isLimited&&isNew) deferCelebration(()=>showMsg(
-    '🎉 抽到今日小限定啦！\n'+name+'\n已经住进小限定图鉴啦（'+limitedGot[key]+'）\n只在今天出现，明天就换新款咯 🎀',key),900);
-  if(daily.all) deferCelebration(celebrateDailyAll,completed?2100:900);
+  return {key,name,rarity,isLimited,isNew,daily,newAch,titleUp,guideAfter,limitedPrize,
+    completed:!isLimited&&got.size===12&&isNew};
+}
+function queueCelebrations(results){
+  let delay=900;
+  for(const r of results){
+    if(r.completed){ deferCelebration(()=>showResult(r.key,r.name,false),delay); delay+=1300; }
+    if(r.isLimited&&r.isNew){
+      deferCelebration(()=>showMsg('🎉 抽到今日小限定啦！\n'+r.name+'\n已经住进小限定图鉴啦（'+limitedGot[r.key]+'）\n只在今天出现，明天就换新款咯 🎀',r.key),delay);
+      delay+=1300;
+    }
+    if(r.daily.all){ deferCelebration(celebrateDailyAll,delay); delay+=1300; }
+    if(r.limitedPrize){
+      deferCelebration(()=>showMsg('🎀👑 小限定全集齐啦！\n8 张 Muse 小限定全部到手\n大奖 +500 糖霜币已经到账\n你是当之无愧的限定收藏家！','muse8'),delay);
+      delay+=1500;
+    }
+    if(r.titleUp){
+      const lv=r.titleUp;
+      deferCelebration(()=>showMsg('🎉 称号晋升啦！\n你现在是「'+TITLES[lv][1]+' '+TITLES[lv][0]+'」\n称号会显示在标题旁和分享卡上哦'),delay);
+      delay+=1300;
+    }
+    let achList=r.newAch||[];
+    if(r.guideAfter) achList=achList.filter(a=>a[0]!=='first');
+    if(achList.length){ const list=achList;
+      deferCelebration(()=>showMsg(achMsg(list)),delay); delay+=1300; }
+    if(r.guideAfter){
+      deferCelebration(()=>showMsg('🎉 第一串到手啦，成就墙点亮第一枚！\n点「展开看看」打卡领甜甜\n完成今日小任务还能攒糖霜币哦 🍬'),delay);
+      delay+=1300;
+    }
+  }
+}
+function setDrawLock(locked){
+  $('drawBtn').disabled=locked;
+  $('multiBtn').disabled=locked;
+  $('exchangeBtn').disabled=locked;
+  $('shareBtn').disabled=locked;
+}
+$('drawBtn').onclick=async ()=>{
+  if(busy) return;
+  busy=true; setDrawLock(true);
+  const r=await performDraw();
+  busy=false; setDrawLock(false);
+  queueCelebrations([r]);
 };
+// 连开5串：依次揭晓，每串走完整抽取逻辑，最后弹窗一排展示
+$('multiBtn').onclick=async ()=>{
+  if(busy) return;
+  busy=true; setDrawLock(true);
+  const results=[];
+  for(let i=0;i<5;i++){
+    $('multiBtn').textContent='连开中 '+(i+1)+'/5 ✨';
+    results.push(await performDraw());
+    if(i<4) await new Promise(r=>setTimeout(r,750));
+  }
+  $('multiBtn').textContent='连开5串 ✨';
+  $('multiRow').innerHTML=results.map((r,i)=>`
+    <div class="multiCell ${r.isLimited||['传说','隐藏','史诗'].includes(r.rarity)?'top':''}" style="animation-delay:${i*0.13}s">
+      <img src="assets/${r.key}.jpg" alt="${r.name}">
+      ${r.isNew?'<div class="mc-new">NEW</div>':''}
+      <div class="mc-nm">${r.name.replace('Muse · ','')}</div>
+      <div class="mc-rar">${r.isLimited?'🎀 小限定':r.rarity+'款'}${r.isNew?' · 新解锁':''}</div>
+    </div>`).join('');
+  const newCount=results.filter(r=>r.isNew).length;
+  $('multiTitle').textContent=newCount?'✨ 连开5串，新解锁 '+newCount+' 款！':'✨ 连开 5 串甜甜的 ✨';
+  $('multiModal').classList.add('on');
+  particles(40,true); buzz([40,50,40]);
+  busy=false; setDrawLock(false);
+  queueCelebrations(results);
+};
+function closeMulti(){ $('multiModal').classList.remove('on'); buzz(12); }
 
 function showResult(key,name,viaExchange){
   $('result').innerHTML=`
@@ -665,7 +958,7 @@ function checkDaily(key){
   dailyDone.push(key);
   coins+=30;
   const all=dailyDone.length>=3;
-  if(all) coins+=100;
+  if(all){ coins+=100; dailyAllEver=true; }
   return {hit:true,all};
 }
 function renderDaily(){
@@ -755,20 +1048,34 @@ function exchange(){
   const [key,name,rarity]=weightedPick(missing);
   const isNew=!got.has(key);
   counts[key]=(counts[key]||0)+1;
-  // 兑换不消耗保底：连签保底承诺的是「下一抽」，兑换后开盒仍然生效
+  // 兑换不消耗保底：连签保底承诺的是「下一抽」，兑换后开盒仍然生效。
+  // 但若兑换把史诗以上集齐了，保底无从触发，换成 +50 币别让它被悄悄吞掉
   const daily=checkDaily(key);
-  got.add(key); lastKey=key; save(); renderCoins(); renderGallery(); renderDaily();
+  got.add(key); lastKey=key;
+  let pityCoins=false;
+  if(pityPending&&!ITEMS.some(([k,,r])=>!got.has(k)&&['史诗','传说','隐藏'].includes(r))){
+    pityPending=false; coins+=50; pityCoins=true;
+  }
+  save(); renderCoins(); renderGallery(); renderDaily(); renderPity();
+  const newAch=checkAchievements();
+  const titleUp=checkTitleUp();
   const img=$('stageImg'); img.src=IMG_MAP[key+".jpg"]; img.classList.remove('hidden');
   $('stageQ').style.opacity=0;
   $('rName').textContent=name;
   $('rRarity').textContent=rarity+'款 · 用糖霜币换到啦！'
+    +(pityCoins?' · 保底换成 +50币':'')
     +(daily.hit?' · 🎯小任务完成 +30币':'')+(daily.all?' · 全部集齐 +100币':'');
   $('revealName').classList.add('on');
   particles(36,true); buzz([40,50,40]);
   if(got.size>=12) $('drawBtn').textContent='再来一串甜甜的 🎁';
   const completed=got.size===12 && isNew;
-  if(completed) deferCelebration(()=>showResult(key,name,true),1100);
-  if(daily.all) deferCelebration(celebrateDailyAll,completed?2100:900);
+  let cd=900;
+  if(completed){ deferCelebration(()=>showResult(key,name,true),1100); cd=2300; }
+  if(daily.all){ deferCelebration(celebrateDailyAll,cd); cd+=1300; }
+  if(newAch.length){ const list=newAch;
+    deferCelebration(()=>showMsg(achMsg(list)),cd); cd+=1300; }
+  if(titleUp){ const lv=titleUp;
+    deferCelebration(()=>showMsg('🎉 称号晋升啦！\n你现在是「'+TITLES[lv][1]+' '+TITLES[lv][0]+'」\n称号会显示在标题旁和分享卡上哦'),cd); }
 }
 function closeShare(){ $('shareModal').classList.remove('on'); }
 async function shareCard(){
@@ -798,15 +1105,25 @@ async function shareCard(){
     x.clip();
     x.drawImage(img,90,90,720,900); x.restore();
     x.fillStyle='#b8325f'; x.textAlign='center';
-    x.font='900 58px sans-serif';
-    x.fillText('我抽到啦「'+item[1]+'」',450,1070);
+    const cardTitle='我抽到啦「'+item[1]+'」';
+    let titleSize=58;
+    x.font='900 '+titleSize+'px sans-serif';
+    while(x.measureText(cardTitle).width>820&&titleSize>30){
+      titleSize-=4; x.font='900 '+titleSize+'px sans-serif';
+    }
+    x.fillText(cardTitle,450,1064);
+    const lv=titleLvCalc();
     x.font='700 34px sans-serif'; x.fillStyle='#a04a68';
-    x.fillText('糖葫芦盲盒屋 · 图鉴 '+got.size+'/12 · 你会抽到哪串呀？',450,1130);
+    x.fillText('糖葫芦盲盒屋 · '+TITLES[lv][1]+TITLES[lv][0]+' · 图鉴 '+got.size+'/12',450,1118);
+    x.font='700 27px sans-serif'; x.fillStyle='#d98aa9';
+    x.fillText('syj-2006.github.io/tanghulu-blind-box',450,1166);
     // 不再直接触发下载（iframe/微信里会被拦截且无反馈）：
     // 弹出页面内弹窗展示成品图，长按可保存，下载按钮作辅助
     const url=c.toDataURL('image/jpeg',.92);
     $('shareImg').src=url;
     $('shareDl').href=url;
+    $('shareDl').download='糖葫芦盲盒屋分享卡.jpg';
+    $('shareHint').innerHTML='📸 长按图片就能保存到相册啦<br>再发给朋友，看看谁抽得更甜';
     $('shareModal').classList.add('on');
     particles(20); buzz([25,40,25]);
   }catch(e){
@@ -816,8 +1133,13 @@ async function shareCard(){
     btn.disabled=false; btn.textContent=oldText;
   }
 }
-function showMsg(text,key,masked){
+function showMsg(text,key,masked,extra){
   $('msgText').textContent=text;
+  const b2=$('msgBtn2');
+  if(extra){
+    b2.textContent=extra.label; b2.style.display='';
+    b2.onclick=()=>{ closeMsg(); extra.fn(); };
+  } else b2.style.display='none';
   const im=$('msgImg'), wrap=$('msgImgWrap');
   if(key){
     im.src=IMG_MAP[key+'.jpg'];
@@ -851,6 +1173,7 @@ function signIn(){
   const yest=yesterdayStr();
   if(lastSign!==yest) signDays=[];
   lastSign=today; signDays.push(today);
+  maxStreak=Math.max(maxStreak,signDays.length);
   const n=signDays.length, cycle=((n-1)%7)+1;
   let msg='📅 打卡成功啦！已经连续 '+n+' 天咯';
   if(cycle===7){ coins+=100; msg+='\n🎉 满7天啦，奖励 +100 糖霜币！'; }
@@ -860,9 +1183,11 @@ function signIn(){
     } else { coins+=50; msg+='\n🎁 史诗款都集齐啦，保底换成 +50 糖霜币！'; }
   }
   else { coins+=20; msg+='\n+20 糖霜币到账啦'; }
-  save(); renderCoins(); renderSign();
+  save(); renderCoins(); renderSign(); renderPity();
+  const newAch=checkAchievements(); renderAch();
   particles(24); buzz([30,40,30]); tone(880,1320,.3,'triangle',.13);
   showMsg(msg);
+  if(newAch.length) deferCelebration(()=>showMsg(achMsg(newAch)),1500);
 }
 function fortune(){
   if(busy) return;
@@ -873,10 +1198,62 @@ function fortune(){
   const d=new Date(), seed=d.getFullYear()*372+d.getMonth()*31+d.getDate();
   const f=F[seed%F.length];
   const item=ITEMS.find(i=>i[1]===f[2]);
+  curFortune={grade:f[0],desc:f[1],luckyName:f[2],luckyKey:item?item[0]:'hawthorn'};
   buzz(20);
-  showMsg('🔮 今日甜运：'+f[0]+'\n'+f[1]+'\n幸运款是「'+f[2]+'」\n快截图晒晒你的甜运吧！', item?item[0]:null);
+  showMsg('🔮 今日甜运：'+f[0]+'\n'+f[1]+'\n幸运款是「'+f[2]+'」\n快截图晒晒你的甜运吧！',
+    item?item[0]:null,false,{label:'做张运势卡 🔮',fn:fortuneCard});
 }
-renderCoins(); renderSign(); renderDaily(); renderLimited(); save();
+async function fortuneCard(){
+  if(busy||!curFortune) return;
+  busy=true; buzz(15);
+  try{
+    const c=document.createElement('canvas'); c.width=900; c.height=1200;
+    const x=c.getContext('2d');
+    const g=x.createLinearGradient(0,0,0,1200);
+    g.addColorStop(0,'#fff8e1'); g.addColorStop(1,'#f8cddc');
+    x.fillStyle=g; x.fillRect(0,0,900,1200);
+    const img=new Image();
+    await new Promise((res,rej)=>{ img.onload=res; img.onerror=rej; setTimeout(rej,6000);
+      img.src='assets/'+curFortune.luckyKey+'.jpg'; });
+    x.save();
+    x.beginPath();
+    if(x.roundRect) x.roundRect(114,40,672,840,40); else x.rect(114,40,672,840);
+    x.clip(); x.drawImage(img,114,40,672,840); x.restore();
+    x.textAlign='center';
+    x.fillStyle='#b8325f'; x.font='900 66px sans-serif';
+    x.fillText('🔮 今日甜运 · '+curFortune.grade,450,965);
+    x.fillStyle='#8a3a58'; x.font='700 38px sans-serif';
+    x.fillText(curFortune.desc,450,1030);
+    x.fillStyle='#a04a68'; x.font='700 31px sans-serif';
+    x.fillText(todayKey().replace(/-/g,'/')+' · 幸运款「'+curFortune.luckyName+'」',450,1092);
+    x.fillStyle='#d98aa9'; x.font='700 27px sans-serif';
+    x.fillText('syj-2006.github.io/tanghulu-blind-box',450,1158);
+    const url=c.toDataURL('image/jpeg',.92);
+    $('shareImg').src=url;
+    $('shareDl').href=url;
+    $('shareDl').download='今日甜运卡.jpg';
+    $('shareHint').innerHTML='📸 长按图片就能保存运势卡啦<br>发给朋友，看看谁今天更甜';
+    $('shareModal').classList.add('on');
+    particles(20); buzz([25,40,25]);
+  }catch(e){
+    showMsg('😢 运势卡没做成功\n再点一次试试吧');
+  }finally{ busy=false; }
+}
+renderCoins(); renderSign(); renderDaily(); renderLimited(); renderPity();
+if(titleLv<0) titleLv=titleLvCalc();
+maxStreak=Math.max(maxStreak,signDays.length);
+checkAchievements(true); renderAch(); renderTitle();
+if(draws>0&&guideStep<2) guideStep=2;
+save();
+if(draws===0&&guideStep===0){
+  guideStep=1; save();
+  setTimeout(()=>{ if(!busy&&!$('msgModal').classList.contains('on'))
+    showMsg('👋 欢迎来到糖葫芦盲盒屋！\n点「开一串甜甜的」试试手气\n看看今天会抽到哪串呀 🍡'); },700);
+}
+if(Object.keys(limitedGot).length>=8&&!limitedPrizeGiven){
+  limitedPrizeGiven=true; coins+=500; save(); renderCoins();
+  deferCelebration(()=>showMsg('🎀👑 小限定全集齐啦！\n8 张 Muse 小限定全部到手\n大奖 +500 糖霜币已经到账\n你是当之无愧的限定收藏家！','muse8'),1200);
+}
 $('drawBtn').textContent=got.size>=12?'再来一串甜甜的 🎁':(got.size?'再开一串呀 🎁':'开一串甜甜的 🎁');
 // 页面开着跨过零点时，今日目标和签到状态自动换新
 let renderedDate=todayKey();
