@@ -4,7 +4,7 @@
 
 ![Play](https://img.shields.io/badge/▶_Play_Now-GitHub_Pages-ff6b9d?style=for-the-badge)
 ![itch.io](https://img.shields.io/badge/itch.io-Tanghulu_Blind_Box-fa5c5c?style=for-the-badge)
-![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
+![License](https://img.shields.io/badge/License-Noncommercial-orange?style=for-the-badge)
 ![Languages](https://img.shields.io/badge/🌐_中文·EN·日本語·한국어-blue?style=for-the-badge)
 
 <img src="og.svg" width="720" alt="Tanghulu Blind Box">
@@ -47,7 +47,7 @@ README*.md      # 四语说明
 CHANGELOG.md    # 更新日志
 CONTRIBUTING.md # 贡献指南
 og.svg          # 分享预览图
-LICENSE         # MIT
+LICENSE         # PolyForm Noncommercial
 ```
 
 ## 📝 更新日志
@@ -60,4 +60,4 @@ LICENSE         # MIT
 
 ## 📄 License
 
-MIT
+源码公开、非商用：[PolyForm Noncommercial 1.0.0](LICENSE)。自己玩、学习、改着玩都可以；公开分享请署名；商用请先联系作者。
