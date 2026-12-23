@@ -221,7 +221,7 @@ $('drawBtn').onclick=async ()=>{
   img.classList.add('hidden');
   const stage=$('stage');
   stage.classList.remove('shake'); void stage.offsetWidth; stage.classList.add('shake');
-  tone(300,520,.5,'triangle',.1); buzz([25,40,25]); if(!musicOn) toggleMusic();
+  tone(300,520,.5,'triangle',.1); buzz([25,40,25]); if(!musicOn && !window._musicAuto){window._musicAuto=1;toggleMusic();}
   // 轮播闪烁
   const spin=setInterval(()=>{
     img.src=IMG_MAP[ITEMS[Math.floor(Math.random()*ITEMS.length)][0]+".jpg"];
