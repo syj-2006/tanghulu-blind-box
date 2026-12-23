@@ -1,5 +1,7 @@
 # 🍡 糖葫芦盲盒屋 · Tanghulu Blind Box
 
+**中文** · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
+
 一款治愈系盲盒收集小游戏：开盒抽糖葫芦，集图鉴、升星、签到、做每日任务，还有每天轮换的限定卡。
 
 ## 🎮 在线试玩
