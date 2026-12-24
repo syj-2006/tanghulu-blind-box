@@ -1,63 +1,59 @@
 <div align="center">
 
-# 🍡 糖葫芦盲盒屋 · Tanghulu Blind Box
+# 🍡 Tanghulu Blind Box · 糖葫芦盲盒屋
 
-![Play](https://img.shields.io/badge/▶_Play_Now-GitHub_Pages-ff6b9d?style=for-the-badge)
-![itch.io](https://img.shields.io/badge/itch.io-Tanghulu_Blind_Box-fa5c5c?style=for-the-badge)
-![License](https://img.shields.io/badge/License-Noncommercial-orange?style=for-the-badge)
-![Languages](https://img.shields.io/badge/🌐_中文·EN·日本語·한국어-blue?style=for-the-badge)
+**A cozy blind-box collection game of candied hawthorn skewers.**
+**治愈系糖葫芦盲盒收集小游戏。**
 
-<img src="og.svg" width="720" alt="Tanghulu Blind Box">
+![Tanghulu Blind Box](og.svg)
+
+[![Play on GitHub Pages](https://img.shields.io/badge/▶_Play-GitHub_Pages-ff8fb2?style=for-the-badge)](https://syj-2006.github.io/tanghulu-blind-box/)
+[![License: PolyForm Noncommercial](https://img.shields.io/badge/License-PolyForm_Noncommercial-blue?style=for-the-badge)](LICENSE)
+
+[English](#english) · [中文](#中文) · [日本語](#日本語) · [한국어](#한국어)
 
 </div>
 
-**中文** · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
+---
 
-一款治愈系盲盒收集小游戏：开盒抽糖葫芦，集图鉴、升星、签到、做每日任务，还有每天轮换的限定卡。
+## English
 
-## 🎮 在线试玩
+- 🎁 12 skewers + family portrait, rarity tiers, 15-pull pity
+- 📅 Daily limited Muse cards, check-ins, daily quests, fortune
+- ⭐ Star-ups, coin exchange, achievements, share cards
+- 🌐 4 languages: 中文 / English / 日本語 / 한국어
 
-**👉 [GitHub Pages 试玩](https://syj-2006.github.io/tanghulu-blind-box/) · [itch.io 试玩](https://syj-2006.itch.io/tanghulu-blind-box)**
+▶ Play: https://syj-2006.github.io/tanghulu-blind-box/
 
-手机/电脑浏览器打开即玩，无需安装，进度保存在本地。
+## 中文
 
-## ✨ 玩法
+- 🎁 12 款糖葫芦 + 全家福，稀有度分级，15 抽保底
+- 📅 每日限定 Muse 卡、签到、每日任务、今日甜运
+- ⭐ 升星养成、糖霜币兑换、成就墙、分享卡
+- 🌐 四语：中文 / English / 日本語 / 한국어
 
-- **开盒收集**：12 款糖葫芦（普通/稀有/史诗/传说/隐藏），集齐解锁第 13 款「全家福」盛宴
-- **每日限定**：8 张吉祥物限定卡每天轮换一款，过期绝版，未抽到前是神秘剪影
-- **升星养成**：重复款攒张数升 ★/★★/★★★，铜/银/金边框
-- **糖霜币**：重复款得币，50 币兑换未收集稀有款
-- **每日三件套**：打卡签到（连签保底）、今日小任务（3 款目标）、今日甜运（运势签+运势卡）
-- **保底机制**：15 抽必出史诗以上，进度条明牌显示
-- **连开 5 串**、揭晓仪式感分级、背景音乐、震动反馈
-- **称号与成就**：糖葫芦学徒 → 小摊主 → 收藏家 → 糖王，9 枚成就徽章
-- **分享卡**：一键生成带称号和图鉴进度的分享图
+▶ 在线玩：https://syj-2006.github.io/tanghulu-blind-box/
 
-## 🛠 技术
+## 日本語
 
-- 纯前端单文件 HTML（图片 base64 内嵌，零外部依赖）
-- 原生 JavaScript + WebAudio 八音盒音乐 + Canvas 分享卡合成
-- localStorage 本地存档，离线可玩
+飴がけ山査子のブラインドボックス収集ゲーム。12種＋毎日限定カード、四言語対応。
 
-## 📦 结构
+▶ 遊ぶ：https://syj-2006.github.io/tanghulu-blind-box/
 
-```
-index.html      # 游戏本体（单文件版，GitHub Pages 直接部署）
-README*.md      # 四语说明
-CHANGELOG.md    # 更新日志
-CONTRIBUTING.md # 贡献指南
-og.svg          # 分享预览图
-LICENSE         # PolyForm Noncommercial
-```
+## 한국어
 
-## 📝 更新日志
+탕후루 블라인드 박스 수집 게임. 12종 + 매일 한정 카드, 4개 언어 지원.
 
-见 [CHANGELOG.md](CHANGELOG.md)
+▶ 플레이: https://syj-2006.github.io/tanghulu-blind-box/
 
-## 🤝 参与
+---
 
-报 bug / 提建议 / 改代码见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+## Related · 相关作品
 
-## 📄 License
+- 🍡 [Tanghulu Blind Box](https://github.com/syj-2006/tanghulu-blind-box) · [Lite](https://github.com/syj-2006/tanghulu-blind-box-lite)
+- 🍞 [Squishy Blind Box](https://github.com/syj-2006/squishy-blind-box) · [Lite](https://github.com/syj-2006/squishy-blind-box-lite)
 
-源码公开、非商用：[PolyForm Noncommercial 1.0.0](LICENSE)。自己玩、学习、改着玩都可以；公开分享请署名；商用请先联系作者。
+## License
+
+[PolyForm Noncommercial 1.0.0](LICENSE) — play it, learn from it, remix it for fun; please credit the author when sharing publicly. Commercial use: contact the author first.
+自己玩、学习、改着玩都可以；公开分享请署名；商用请先联系作者。
