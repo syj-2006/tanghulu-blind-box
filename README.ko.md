@@ -1,32 +1,34 @@
-# 🍡 탕후루 블라인드 박스
+<div align="center">
+
+# 🍡 Tanghulu Blind Box
+
+**탕후루 블라인드 박스 수집 게임.**
+
+![Tanghulu Blind Box](og.svg)
+
+[![Play on GitHub Pages](https://img.shields.io/badge/▶_Play-GitHub_Pages-ff8fb2?style=for-the-badge)](https://syj-2006.github.io/tanghulu-blind-box/)
+[![License: PolyForm Noncommercial](https://img.shields.io/badge/License-PolyForm_Noncommercial-blue?style=for-the-badge)](LICENSE)
 
 [中文](README.md) · [English](README.en.md) · [日本語](README.ja.md) · **한국어**
 
-힐링 블라인드 박스 수집 게임: 박스를 열어 탕후루를 모으고, 별을 올리고, 매일 출석하고, 한정 카드를 노려보세요.
+</div>
 
-## 🎮 온라인 플레이
+---
 
-**👉 https://syj-2006.github.io/tanghulu-blind-box/**
+- 🎁 12종 + 단체샷, 희귀도, 15회 천장
+- 📅 매일 한정 Muse 카드, 출석, 일일 퀘스트
+- ⭐ 별 강화, 코인 교환, 업적, 공유 카드
+- 🌐 게임 내 4개 언어 지원
 
-모바일/PC 브라우저에서 바로 플레이. 설치 불필요, 진행 상황 로컬 저장.
+▶ 플레이: https://syj-2006.github.io/tanghulu-blind-box/
 
-## ✨ 플레이 방법
+---
 
-- **수집**: 탕후루 12종(일반/레어/에픽/전설/히든), 완성하면 13번째 「전가복」 해금
-- **매일 한정**: 마스코트 카드 8종이 매일 교체, 다음 날 절판, 뽑기 전엔 실루엣
-- **별 올리기**: 중복으로 ★/★★/★★★, 동/은/금 프레임
-- **프로스팅 코인**: 중복 시 코인 획득, 50개로 미보유 레어 교환
-- **매일 3종 세트**: 출석 체크(연속 시 천장 보장), 데일리 퀘스트, 오늘의 운세+운세 카드
-- **천장 시스템**: 15회 이내 에픽 이상 확정, 진행 바 표시
-- **5연속 뽑기**, 등급별 연출, 음악, 진동 피드백
-- **칭호 & 업적**, 공유 카드 생성
+## 관련 작품
 
-## 🛠 기술
+- 🍡 [Tanghulu Blind Box](https://github.com/syj-2006/tanghulu-blind-box) · [Lite](https://github.com/syj-2006/tanghulu-blind-box-lite)
+- 🍞 [Squishy Blind Box](https://github.com/syj-2006/squishy-blind-box) · [Lite](https://github.com/syj-2006/squishy-blind-box-lite)
 
-- 단일 HTML 파일(이미지 base64 내장, 의존성 제로)
-- Vanilla JS + WebAudio 오르골 + Canvas 공유 카드
-- localStorage 저장, 오프라인 가능
+## 라이선스
 
-## 📄 License
-
-MIT
+[PolyForm Noncommercial 1.0.0](LICENSE) — 플레이, 학습, 재미로 리믹스 가능. 공개 공유 시 출처 표기, 상업적 사용은 먼저 연락해 주세요.

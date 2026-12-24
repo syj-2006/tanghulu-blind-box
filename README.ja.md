@@ -1,32 +1,34 @@
-# 🍡 タンフルブラインドボックス
+<div align="center">
+
+# 🍡 Tanghulu Blind Box
+
+**飴がけ山査子のブラインドボックス収集ゲーム。**
+
+![Tanghulu Blind Box](og.svg)
+
+[![Play on GitHub Pages](https://img.shields.io/badge/▶_Play-GitHub_Pages-ff8fb2?style=for-the-badge)](https://syj-2006.github.io/tanghulu-blind-box/)
+[![License: PolyForm Noncommercial](https://img.shields.io/badge/License-PolyForm_Noncommercial-blue?style=for-the-badge)](LICENSE)
 
 [中文](README.md) · [English](README.en.md) · **日本語** · [한국어](README.ko.md)
 
-癒し系ブラインドボックス収集ゲーム：ボックスを開けてタンフルを集め、星上げ、毎日のチェックイン、限定カードを追いかけよう。
+</div>
 
-## 🎮 オンラインで遊ぶ
+---
 
-**👉 https://syj-2006.github.io/tanghulu-blind-box/**
+- 🎁 12種＋全員集合、レア度、15回天井
+- 📅 毎日限定Museカード、チェックイン、デイリークエスト
+- ⭐ 星上げ、コイン交換、実績、シェアカード
+- 🌐 ゲーム内4言語対応
 
-スマホ/PCブラウザでそのまま遊べます。インストール不要、進捗はローカル保存。
+▶ 遊ぶ: https://syj-2006.github.io/tanghulu-blind-box/
 
-## ✨ 遊び方
+---
 
-- **収集**：12種のタンフル（ノーマル/レア/エピック/レジェンド/シークレット）、コンプリートで13種目「全家福」解放
-- **毎日限定**：マスコットカード8種が日替わり、翌日には絶版、引くまでシルエット
-- **星上げ**：ダブりで★/★★/★★★、銅/銀/金のフレーム
-- **フロスティングコイン**：ダブりでコイン獲得、50枚で未所持レアと交換
-- **毎日3点セット**：チェックイン（連続で天井保証）、デイリークエスト、今日の運勢＋運勢カード
-- **天井システム**：15回以内にエピック以上確定、プログレスバー表示
-- **5連**、レア度別演出、音楽、振動フィードバック
-- **称号＆実績**、シェアカード生成
+## 関連作品
 
-## 🛠 技術
+- 🍡 [Tanghulu Blind Box](https://github.com/syj-2006/tanghulu-blind-box) · [Lite](https://github.com/syj-2006/tanghulu-blind-box-lite)
+- 🍞 [Squishy Blind Box](https://github.com/syj-2006/squishy-blind-box) · [Lite](https://github.com/syj-2006/squishy-blind-box-lite)
 
-- 単一HTMLファイル（画像base64埋め込み、依存ゼロ）
-- Vanilla JS + WebAudioオルゴール + Canvasシェアカード
-- localStorage保存、オフライン対応
+## ライセンス
 
-## 📄 License
-
-MIT
+[PolyForm Noncommercial 1.0.0](LICENSE) — 遊ぶ・学ぶ・改造して楽しむのは自由。公開共有時は作者名を表記、商用は事前に連絡を。

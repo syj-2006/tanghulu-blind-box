@@ -1,32 +1,34 @@
+<div align="center">
+
 # 🍡 Tanghulu Blind Box
+
+**A cozy blind-box collection game of candied hawthorn skewers.**
+
+![Tanghulu Blind Box](og.svg)
+
+[![Play on GitHub Pages](https://img.shields.io/badge/▶_Play-GitHub_Pages-ff8fb2?style=for-the-badge)](https://syj-2006.github.io/tanghulu-blind-box/)
+[![License: PolyForm Noncommercial](https://img.shields.io/badge/License-PolyForm_Noncommercial-blue?style=for-the-badge)](LICENSE)
 
 [中文](README.md) · **English** · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-A cozy blind-box collection game: open boxes, collect tanghulu skewers, star them up, check in daily, and chase the daily limited card.
+</div>
 
-## 🎮 Play online
+---
 
-**👉 https://syj-2006.github.io/tanghulu-blind-box/**
+- 🎁 12 skewers + family portrait, rarity tiers, 15-pull pity
+- 📅 Daily limited Muse cards, check-ins, daily quests, fortune
+- ⭐ Star-ups, coin exchange, achievements, share cards
+- 🌐 4 languages in game: 中文 / English / 日本語 / 한국어
 
-Works in any mobile/desktop browser. No install, progress saved locally.
+▶ Play: https://syj-2006.github.io/tanghulu-blind-box/
 
-## ✨ Features
+---
 
-- **Collection**: 12 tanghulu skewers (Common/Rare/Epic/Legendary/Hidden), complete the set to unlock the 13th "Family Feast"
-- **Daily Limited**: 8 mascot cards rotate daily, gone tomorrow, mystery silhouette until pulled
-- **Star-up**: duplicates raise ★/★★/★★★ with bronze/silver/gold frames
-- **Frosting Coins**: duplicates earn coins, 50 coins redeem an uncollected rare
-- **Daily trio**: check-in streaks (pity guarantee), daily quests, daily fortune + fortune card
-- **Pity system**: guaranteed Epic+ within 15 pulls, shown as a progress bar
-- **5-pull**, rarity-tiered reveal animations, music, haptics
-- **Titles & achievements**, share-card generator
+## Related
 
-## 🛠 Tech
+- 🍡 [Tanghulu Blind Box](https://github.com/syj-2006/tanghulu-blind-box) · [Lite](https://github.com/syj-2006/tanghulu-blind-box-lite)
+- 🍞 [Squishy Blind Box](https://github.com/syj-2006/squishy-blind-box) · [Lite](https://github.com/syj-2006/squishy-blind-box-lite)
 
-- Single-file HTML (images embedded as base64, zero dependencies)
-- Vanilla JS + WebAudio music box + Canvas share cards
-- localStorage saves, works offline
+## License
 
-## 📄 License
-
-MIT
+[PolyForm Noncommercial 1.0.0](LICENSE) — play it, learn from it, remix it for fun; please credit the author when sharing publicly. Commercial use: contact the author first.
