@@ -28,6 +28,7 @@
 
 - 🍡 [糖葫芦盲盒屋](https://github.com/syj-2006/tanghulu-blind-box) · [极简版](https://github.com/syj-2006/tanghulu-blind-box-lite)
 - 🍞 [捏捏盲盒屋](https://github.com/syj-2006/squishy-blind-box) · [极简版](https://github.com/syj-2006/squishy-blind-box-lite)
+- 🧮 [双11凑单计算器](https://github.com/syj-2006/double11-coupon-calculator)
 
 ## 授权
 

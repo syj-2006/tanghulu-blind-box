@@ -28,6 +28,7 @@
 
 - 🍡 [Tanghulu Blind Box](https://github.com/syj-2006/tanghulu-blind-box) · [Lite](https://github.com/syj-2006/tanghulu-blind-box-lite)
 - 🍞 [Squishy Blind Box](https://github.com/syj-2006/squishy-blind-box) · [Lite](https://github.com/syj-2006/squishy-blind-box-lite)
+- 🧮 [双11クーポン計算機](https://github.com/syj-2006/double11-coupon-calculator)
 
 ## ライセンス
 
